@@ -1,0 +1,313 @@
+
+/* --- 全体ベース --- */
+QMainWindow,
+QWidget#rootContainer {
+    background-color: #ffffff;
+    color: #1f2933;
+    font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    font-size: 13px;
+}
+
+/* --- 左サイドバー (1枚目スライド 左枠) --- */
+QFrame#sidebar {
+    background-color: #ffffff;
+    border-right: 1px solid #222222;
+}
+
+QPushButton#hamburgerBtn {
+    background-color: transparent;
+    color: #111111;
+    border: none;
+    border-radius: 6px;
+    font-size: 24px;
+    font-weight: 600;
+    padding: 4px 8px;
+    text-align: center;
+}
+
+QPushButton#hamburgerBtn:hover {
+    background-color: #eef3f6;
+}
+
+QPushButton[role="sidebar-btn"] {
+    background-color: transparent;
+    color: #1f2933;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+}
+
+QPushButton[role="sidebar-btn"]:hover {
+    background-color: #eef3f6;
+    color: #156082;
+}
+
+QPushButton[role="sidebar-btn"]:pressed {
+    background-color: #d9e8ef;
+}
+
+QPushButton[role="sidebar-btn"]:checked {
+    background-color: #e2eff5;
+    color: #156082;
+    font-weight: 700;
+}
+
+/* --- メイン比較画面: 画像・動画表示枠 (1枚目スライド 上下2段の青パネル) --- */
+QFrame#mediaCard1,
+QFrame#mediaCard2 {
+    background-color: #156082;
+    border: 2px solid #0e4259;
+    border-radius: 2px;
+}
+
+QLabel#mediaDisplay1,
+QLabel#mediaDisplay2 {
+    background-color: transparent;
+    color: #e6f2f7;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px;
+}
+
+/* パネル右下: 個別ミュート・個別再生ボタン */
+QPushButton[role="panel-action-btn"] {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: right;
+}
+
+QPushButton[role="panel-action-btn"]:hover {
+    background-color: rgba(255, 255, 255, 16%);
+    border: 1px solid rgba(255, 255, 255, 45%);
+}
+
+QPushButton[role="panel-action-btn"]:checked {
+    background-color: #0b394d;
+    border: 1px solid #8fcbe3;
+    font-weight: 700;
+}
+
+/* --- 右上「重ねて表示」ボタン & 戻りボタン --- */
+QPushButton#overlayOpenBtn,
+QPushButton#backToCompareBtn {
+    background-color: #156082;
+    color: #ffffff;
+    border: 2px solid #0e4259;
+    border-radius: 2px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#overlayOpenBtn:hover,
+QPushButton#backToCompareBtn:hover {
+    background-color: #1c769f;
+}
+
+QPushButton#overlayOpenBtn:pressed,
+QPushButton#backToCompareBtn:pressed {
+    background-color: #0f4b66;
+}
+
+/* --- 下部コントロールバー (仕様の同時操作・最初から・5段階速度) --- */
+QFrame#bottomControlBar {
+    background-color: #f4f7f9;
+    border-top: 1px solid #222222;
+}
+
+QPushButton[role="control-btn"] {
+    background-color: #ffffff;
+    color: #1f2933;
+    border: 1px solid #b7c6ce;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton[role="control-btn"]:hover {
+    background-color: #e6f1f6;
+    border-color: #156082;
+    color: #156082;
+}
+
+QPushButton[role="control-btn"]:checked {
+    background-color: #156082;
+    border-color: #0e4259;
+    color: #ffffff;
+}
+
+QComboBox#speedCombo {
+    background-color: #ffffff;
+    color: #1f2933;
+    border: 1px solid #b7c6ce;
+    border-radius: 4px;
+    padding: 4px 8px;
+    min-width: 78px;
+    font-size: 12px;
+}
+
+QComboBox#speedCombo:hover {
+    border-color: #156082;
+}
+
+/* --- 右側開閉レイヤー (履歴表示 / パラメータ調整) --- */
+QFrame#sideLayerPanel {
+    background-color: #f8fafb;
+    border-left: 1px solid #222222;
+}
+
+QLabel#layerTitle {
+    font-size: 14px;
+    font-weight: 700;
+    color: #156082;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #cbd7dd;
+}
+
+QListWidget#historyList {
+    background-color: #ffffff;
+    border: 1px solid #cbd7dd;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+QListWidget#historyList::item {
+    padding: 8px 6px;
+    border-bottom: 1px solid #edf2f4;
+}
+
+QListWidget#historyList::item:selected {
+    background-color: #d9ecf4;
+    color: #0e4259;
+}
+
+/* --- 「重ね先」画面 (2枚目スライド) --- */
+QLabel#overlayPageTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2933;
+}
+
+QFrame#overlayCard1,
+QFrame#overlayCard2 {
+    background-color: #156082;
+    border: 2px solid #0e4259;
+    border-radius: 2px;
+}
+
+QLabel#overlayDisplay1,
+QLabel#overlayDisplay2 {
+    background-color: transparent;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+QLabel[role="axis-vertical-caption"] {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+QLabel[role="axis-caption"] {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+/* 2枚目スライドの「スクロールバーでx軸調整 / y軸調整 / 透過度」の青いバー */
+QFrame[role="axis-bar-box-vertical"],
+QFrame[role="axis-bar-box-horizontal"] {
+    background-color: #156082;
+    border: 2px solid #0e4259;
+    border-radius: 2px;
+}
+
+/* 縦スライダー (y軸調整 / 透過度) */
+QSlider#yOffsetSlider,
+QSlider#opacitySlider {
+    width: 24px;
+    min-height: 180px;
+}
+
+QSlider#yOffsetSlider::groove:vertical,
+QSlider#opacitySlider::groove:vertical {
+    background: #0e4259;
+    width: 8px;
+    border-radius: 4px;
+}
+
+QSlider#yOffsetSlider::handle:vertical,
+QSlider#opacitySlider::handle:vertical {
+    background: #ffffff;
+    border: 1px solid #0e4259;
+    height: 18px;
+    margin: 0 -6px;
+    border-radius: 4px;
+}
+
+QSlider#yOffsetSlider::handle:vertical:hover,
+QSlider#opacitySlider::handle:vertical:hover {
+    background: #d9ecf4;
+}
+
+/* 横スライダー (x軸調整) */
+QSlider#xOffsetSlider {
+    min-width: 200px;
+    height: 24px;
+}
+
+QSlider#xOffsetSlider::groove:horizontal {
+    background: #0e4259;
+    height: 8px;
+    border-radius: 4px;
+}
+
+QSlider#xOffsetSlider::handle:horizontal {
+    background: #ffffff;
+    border: 1px solid #0e4259;
+    width: 18px;
+    margin: -6px 0;
+    border-radius: 4px;
+}
+
+QSlider#xOffsetSlider::handle:horizontal:hover {
+    background: #d9ecf4;
+}
+
+/* パラメータ調整パネル内の横スライダー */
+QSlider[role="param-slider"] {
+    min-width: 120px;
+    height: 20px;
+}
+
+QSlider[role="param-slider"]::groove:horizontal {
+    background: #cbd7dd;
+    height: 6px;
+    border-radius: 3px;
+}
+
+QSlider[role="param-slider"]::sub-page:horizontal {
+    background: #156082;
+    height: 6px;
+    border-radius: 3px;
+}
+
+QSlider[role="param-slider"]::handle:horizontal {
+    background: #ffffff;
+    border: 1px solid #156082;
+    width: 14px;
+    margin: -5px 0;
+    border-radius: 7px;
+}
